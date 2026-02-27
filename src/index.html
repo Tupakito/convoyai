@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#06060e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ConvoyAI" />
+  <meta name="description" content="Agent IA pour convoyeurs automobiles" />
+  <title>ConvoyAI</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@300;400;500;600;700&family=Figtree:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<body>
+
+  <!-- GRAIN + AMBIENT -->
+  <div id="app">
+<div class="grain"></div>
+<div class="cyber-grid"></div>
+<div class="scanline"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<!-- ╔════════════════════════════════════╗
+   ║   ONBOARDING WALKTHROUGH v2       ║
+   ╚════════════════════════════════════╝ -->
+<div class="screen active" id="s-onboard">
+  <div class="ob-walkthrough">
+
+    <!-- Ambient blobs -->
+    <div
+      style="position:absolute;top:5%;left:-20%;width:280px;height:280px;background:rgba(0,200,255,.07);border-radius:50%;filter:blur(90px);animation:blobFloat 12s ease-in-out infinite;z-index:0;">
+    </div>
+    <div
+      style="position:absolute;top:40%;right:-25%;width:220px;height:220px;background:rgba(212,255,0,.04);border-radius:50%;filter:blur(70px);animation:blobFloat 9s ease-in-out infinite reverse;z-index:0;">
+    </div>
+
+    <!-- Scanline particle layer -->
+    <div class="scanline" style="z-index:2;"></div>
+    <div id="ob-particles" style="position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;"></div>
+
+    <!-- ═══ TRACK ═══ -->
+    <div class="ob-track" id="ob-track">
+
+      <!-- ── STEP 1: WELCOME ── -->
+      <div class="ob-step">
+        <div class="ob-visual">
+          <div
+            style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(212,255,0,.05) 0%,transparent 70%);">
+          </div>
+          <div class="ob-ring" style="width:310px;height:310px;"></div>
+          <div class="ob-ring" style="width:210px;height:210px;border-color:rgba(212,255,0,.1);"></div>
+          <div class="ob-ring" style="width:120px;height:120px;border-color:rgba(212,255,0,.15);"></div>
+          <svg class="ob-road-svg" viewBox="0 0 430 40" fill="none">
+            <line x1="0" y1="20" x2="430" y2="20" stroke="white" stroke-width="1.5" stroke-dasharray="30 20"
+              style="animation:obRoadScroll 2s linear infinite;" />
+            <line x1="0" y1="4" x2="430" y2="4" stroke="white" stroke-width=".5" opacity=".4" />
+            <line x1="0" y1="36" x2="430" y2="36" stroke="white" stroke-width=".5" opacity=".4" />
+          </svg>
+          <div class="ob-headlight"></div>
+          <div class="ob-car-wrap">
+            <svg width="80" height="28" viewBox="0 0 80 28" fill="none">
+              <rect x="12" y="12" width="56" height="14" rx="3" fill="#1e1e32" stroke="rgba(212,255,0,.4)"
+                stroke-width=".8" />
+              <path d="M22 12 L30 4 L52 4 L60 12" fill="#161625" stroke="rgba(212,255,0,.3)" stroke-width=".8" />
+              <circle cx="22" cy="24" r="5" fill="#0f0f1c" stroke="rgba(255,255,255,.2)" stroke-width="1" />
+              <circle cx="22" cy="24" r="2" fill="#35354f" />
+              <circle cx="58" cy="24" r="5" fill="#0f0f1c" stroke="rgba(255,255,255,.2)" stroke-width="1" />
+              <circle cx="58" cy="24" r="2" fill="#35354f" />
+              <rect x="60" y="16" width="6" height="4" rx="1" fill="rgba(212,255,0,.9)" />
+              <rect x="14" y="16" width="4" height="3" rx="1" fill="rgba(255,80,80,.7)" />
+            </svg>
+          </div>
+          <div class="ob-logo-wrap" style="margin-top:-30px;">
+            <div class="ob-logo"><span class="w1">CONVOY</span><span class="w2">AI</span></div>
+            <div class="ob-badge-pill">
+              <div class="ob-badge-pulse"></div>COPILOTE DE ROUTE
+            </div>
+          </div>
+        </div>
+        <div class="ob-text">
+          <div class="ob-step-tag">Bienvenue</div>
+          <h2 class="ob-step-title">L'app des <em>convoyeurs</em> pros.</h2>
+          <p class="ob-step-desc">ConvoyAI transforme chaque livraison en <strong>30 secondes de vocal</strong>.
+            Rapport, retour, message client — tout automatique.</p>
+        </div>
+      </div>
+
+      <!-- ── STEP 2: VOCAL ── -->
+      <div class="ob-step">
+        <div class="ob-visual">
+          <div
+            style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(0,200,255,.08) 0%,transparent 70%);">
+          </div>
+          <div class="ob-s2-mockup">
+            <div class="ob-mock-waves">
+              <div class="ob-mock-bar"></div>
+              <div class="ob-mock-bar"></div>
+              <div class="ob-mock-bar"></div>
+              <div class="ob-mock-bar"></div>
+              <div class="ob-mock-bar"></div>
+              <div class="ob-mock-bar"></div>
+              <div class="ob-mock-bar"></div>
+              <div class="ob-mock-bar"></div>
+            </div>
+            <div class="ob-mock-btn">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="#000" stroke="none">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="#000" fill="none" stroke-width="2"
+                  stroke-linecap="round" />
+                <line x1="12" y1="19" x2="12" y2="23" stroke="#000" stroke-width="2" stroke-linecap="round" />
+                <line x1="8" y1="23" x2="16" y2="23" stroke="#000" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="ob-mock-timer">00:28</div>
+            <div class="ob-transcript-bubble"><em>«</em> Lyon Paris, Renault Clio, livrée à 14h32, RAS <em>»</em>
+            </div>
+          </div>
+        </div>
+        <div class="ob-text">
+          <div class="ob-step-tag">Étape 01 · Dictée</div>
+          <h2 class="ob-step-title">Parlez,<br><em>30 secondes</em>.</h2>
+          <p class="ob-step-desc">Appuyez sur le bouton central et dictez votre mission. <strong>Ville de départ,
+              destination, véhicule, état.</strong> Transcription en temps réel.</p>
+        </div>
+      </div>
+
+      <!-- ── STEP 3: RAPPORT IA ── -->
+      <div class="ob-step">
+        <div class="ob-visual">
+          <div
+            style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(212,255,0,.05) 0%,transparent 70%);">
+          </div>
+          <div class="ob-s3-card">
+            <div class="ob-s3-ai-tag">
+              <svg width="9" height="12" viewBox="0 0 9 12" fill="#000">
+                <path d="M5.5 0L0 7h4.5L3 12L9 5H4.5L5.5 0z" />
+              </svg>
+              ANALYSE IA
+            </div>
+            <div class="ob-s3-route">LYON <span>→</span> PARIS</div>
+            <div class="ob-s3-status">
+              <div style="width:5px;height:5px;border-radius:50%;background:var(--ok);"></div>MISSION TERMINÉE
+            </div>
+            <div class="ob-s3-rows">
+              <div class="ob-s3-row"><span class="ob-s3-lbl">VÉHICULE</span><span class="ob-s3-val">RENAULT CLIO
+                  V</span></div>
+              <div class="ob-s3-row"><span class="ob-s3-lbl">LIVRAISON</span><span class="ob-s3-val">AUJOURD'HUI
+                  14:32</span></div>
+              <div class="ob-s3-row"><span class="ob-s3-lbl">KILOMÉTRAGE</span><span class="ob-s3-val">428 KM</span>
+              </div>
+              <div class="ob-s3-row"><span class="ob-s3-lbl">ÉTAT</span><span class="ob-s3-val lime">RAS —
+                  PARFAIT</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="ob-text">
+          <div class="ob-step-tag">Étape 02 · Rapport</div>
+          <h2 class="ob-step-title">Le rapport,<br><em>automatique</em>.</h2>
+          <p class="ob-step-desc">Rapport complet généré en 2 secondes. <strong>Véhicule, heure, état,
+              kilométrage</strong> — tout est structuré, exportable en PDF.</p>
+        </div>
+      </div>
+
+      <!-- ── STEP 4: RETOUR ── -->
+      <div class="ob-step">
+        <div class="ob-visual">
+          <div
+            style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(255,149,0,.06) 0%,transparent 70%);">
+          </div>
+          <div class="ob-s4-list">
+            <div class="ob-s4-item best">
+              <div style="display:flex;align-items:center;">
+                <div class="ob-s4-icon"><svg viewBox="0 0 24 24">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <path d="M4 11h16" />
+                    <path d="M12 4v7" />
+                    <circle cx="8.5" cy="17.5" r="1.5" />
+                    <circle cx="15.5" cy="17.5" r="1.5" />
+                    <path d="M8 21l1-3" />
+                    <path d="M16 21l-1-3" />
+                  </svg></div>
+                <div>
+                  <div class="ob-s4-name">TGV INOUI</div>
+                  <div class="ob-s4-time">16h44 · 1h58</div>
+                </div>
+              </div>
+              <div class="ob-s4-price-col">
+                <div class="ob-s4-price">42€</div>
+                <div class="ob-s4-best">RECOMMANDÉ ★</div>
+              </div>
+            </div>
+            <div class="ob-s4-item">
+              <div style="display:flex;align-items:center;">
+                <div class="ob-s4-icon"><svg viewBox="0 0 24 24">
+                    <path d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2" />
+                    <rect x="7" y="14" width="10" height="6" rx="1" />
+                    <path d="M5 9l2-4h10l2 4" />
+                    <circle cx="7.5" cy="17" r="1.5" />
+                    <circle cx="16.5" cy="17" r="1.5" />
+                  </svg></div>
+                <div>
+                  <div class="ob-s4-name">BlaBlaCar</div>
+                  <div class="ob-s4-time">15h00 · 4h30</div>
+                </div>
+              </div>
+              <div class="ob-s4-price">12€</div>
+            </div>
+            <div class="ob-s4-item">
+              <div style="display:flex;align-items:center;">
+                <div class="ob-s4-icon"><svg viewBox="0 0 24 24">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="M2 11h20" />
+                    <path d="M7 4v7" />
+                    <path d="M17 4v7" />
+                    <circle cx="7" cy="18" r="1" />
+                    <circle cx="17" cy="18" r="1" />
+                    <path d="M5 4h14" />
+                  </svg></div>
+                <div>
+                  <div class="ob-s4-name">FlixBus</div>
+                  <div class="ob-s4-time">17h30 · 5h15</div>
+                </div>
+              </div>
+              <div class="ob-s4-price">6€</div>
+            </div>
+          </div>
+        </div>
+        <div class="ob-text">
+          <div class="ob-step-tag">Étape 03 · Retour</div>
+          <h2 class="ob-step-title">Rentrez<br><em>sans galère</em>.</h2>
+          <p class="ob-step-desc">Train, covoiturage, bus — <strong>prix et horaires en temps réel</strong> depuis
+            votre position. Réservation en un clic.</p>
+        </div>
+      </div>
+
+      <!-- ── STEP 5: PROFIL ── -->
+      <div class="ob-step">
+        <div class="ob-visual" style="height:38%;">
+          <div
+            style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 70%,rgba(212,255,0,.07) 0%,transparent 65%);">
+          </div>
+          <div class="ob-s5-shield">
+            <div class="ob-s5-check"><svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12" />
+              </svg></div>
+            <div class="ob-s5-subtitle">Prêt en 30 secondes</div>
+            <div class="ob-s5-proofs">
+              <div class="ob-s5-proof"><span class="lime">12k+</span> convoyeurs</div>
+              <div class="ob-s5-proof"><span class="ok2">4.9★</span> App Store</div>
+            </div>
+          </div>
+        </div>
+        <div class="ob-form">
+          <div class="ob-step-tag">C'est parti</div>
+          <h2 class="ob-step-title" style="margin-bottom:16px;">Créez votre<br><em>profil</em>.</h2>
+          <div class="ob-field-group">
+            <label class="ob-flabel">Prénom</label>
+            <div class="ob-field-rel">
+              <span class="ob-field-icon"><svg viewBox="0 0 24 24">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg></span>
+              <input type="text" class="ob-field" id="ob-name" placeholder="Votre prénom"
+                autocomplete="given-name" />
+              <span class="ob-field-check-icon"><svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
+            </div>
+          </div>
+          <div class="ob-field-group" style="margin-bottom:0;">
+            <label class="ob-flabel">Ville de base</label>
+            <div class="ob-field-rel">
+              <span class="ob-field-icon"><svg viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg></span>
+              <input type="text" class="ob-field" id="ob-city" placeholder="Ex: Lyon, Paris…"
+                autocomplete="address-level2" />
+              <span class="ob-field-check-icon"><svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>
+            </div>
+          </div>
+          <p class="ob-terms">En continuant, vous acceptez nos <a href="#">conditions d'utilisation</a></p>
+        </div>
+      </div>
+
+    </div><!-- /ob-track -->
+
+    <!-- Dots -->
+    <div class="ob-dots" id="ob-dots">
+      <div class="ob-dot active"></div>
+      <div class="ob-dot"></div>
+      <div class="ob-dot"></div>
+      <div class="ob-dot"></div>
+      <div class="ob-dot"></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="ob-controls">
+      <button class="ob-btn-next" id="ob-next-btn" onclick="obNext()">
+        <div class="ob-shimmer"></div>
+        SUIVANT
+      </button>
+      <button class="ob-btn-skip" id="ob-skip-btn" onclick="obSkip()">Passer l'intro</button>
+    </div>
+
+  </div><!-- /ob-walkthrough -->
+</div>
+
+<!-- ╔════════════════════════════════════╗
+   ║            HOME                   ║
+   ╚════════════════════════════════════╝ -->
+<div class="screen" id="s-home">
+  <div class="home-header">
+    <div>
+      <div class="hdr-online">
+        <div class="hdr-dot"></div><span class="hdr-status">ONLINE</span>
+      </div>
+      <div class="hdr-name" id="hdr-name">THOMAS <span>G.</span></div>
+    </div>
+    <div class="hdr-avatar" id="hdr-avatar" onclick="goTo('profile')">
+      <span id="hdr-av-init">T</span>
+      <div class="hdr-avatar-badge"></div>
+    </div>
+  </div>
+
+  <div class="home-scroll">
+    <div style="margin-bottom:8px">
+      <div class="si"
+        style="animation-delay:.05s;font-family:var(--f-mono);font-size:10px;color:var(--t3);margin-bottom:14px"
+        id="home-date">— — —</div>
+
+      <!-- hero card -->
+      <div class="hero-card si" style="animation-delay:.1s" onclick="goTo('record')">
+        <div class="hc-top">
+          <div class="hc-badge">
+            <div class="hc-badge-dot"></div>PRÊT
+          </div>
+          <div class="hc-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="23" />
+              <line x1="8" y1="23" x2="16" y2="23" />
+            </svg>
+          </div>
+        </div>
+        <div class="hc-title">NOUVEAU RAPPORT</div>
+        <p class="hc-sub">Dicte ta mission en 30 secondes.<br>L'IA génère ton rapport + options de retour.</p>
+        <div class="hc-cta">DÉMARRER LA SESSION
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- stats -->
+      <div class="stats-row si" style="animation-delay:.15s">
+        <div class="stat-card">
+          <div class="stat-val" id="s-nb">0</div>
+          <div class="stat-label">Missions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="s-km">0</div>
+          <div class="stat-label">Km est.</div>
+        </div>
+        <div class="stat-card" style="border-color:rgba(212,255,0,.15)">
+          <div class="stat-val" id="s-eco">0€</div>
+          <div class="stat-label">Retours</div>
+        </div>
+      </div>
+
+      <!-- actions -->
+      <div class="sec-head si" style="animation-delay:.2s">
+        <span class="sec-title">// ACTIONS RAPIDES</span>
+      </div>
+      <div class="action-grid si" style="animation-delay:.22s">
+        <div class="action-tile featured" onclick="goTo('record')">
+          <div class="at-dot lime"></div>
+          <span class="at-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--lime)"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="23" />
+              <line x1="8" y1="23" x2="16" y2="23" />
+            </svg></span>
+          <div class="at-title">Vocal</div>
+          <div class="at-sub">Rapport auto</div>
+        </div>
+        <div class="action-tile" onclick="quickReturn()">
+          <div class="at-dot cyan"></div>
+          <span class="at-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <path d="M4 11h16" />
+              <path d="M12 4v7" />
+              <circle cx="8.5" cy="17.5" r="1.5" />
+              <circle cx="15.5" cy="17.5" r="1.5" />
+              <path d="M8 21l1-3" />
+              <path d="M16 21l-1-3" />
+            </svg></span>
+          <div class="at-title">Retour</div>
+          <div class="at-sub">Train · Covoit</div>
+        </div>
+        <div class="action-tile" onclick="goTo('history')">
+          <div class="at-dot warn"></div>
+          <span class="at-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--warn)"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <line x1="8" y1="14" x2="8" y2="14" />
+              <line x1="12" y1="14" x2="16" y2="14" />
+              <line x1="8" y1="18" x2="8" y2="18" />
+            </svg></span>
+          <div class="at-title">Missions</div>
+          <div class="at-sub">Historique</div>
+        </div>
+        <div class="action-tile" onclick="openTextMode()">
+          <div class="at-dot ok"></div>
+          <span class="at-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ok)"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="17" y1="10" x2="3" y2="10" />
+              <line x1="21" y1="6" x2="3" y2="6" />
+              <line x1="21" y1="14" x2="3" y2="14" />
+              <line x1="17" y1="18" x2="3" y2="18" />
+            </svg></span>
+          <div class="at-title">Clavier</div>
+          <div class="at-sub">Saisie texte</div>
+        </div>
+      </div>
+
+      <!-- recent -->
+      <div class="sec-head si" style="animation-delay:.25s">
+        <span class="sec-title">// DERNIÈRES MISSIONS</span>
+        <span class="sec-action" onclick="goTo('history')">TOUT VOIR</span>
+      </div>
+      <div class="mission-list si" id="recent-list" style="animation-delay:.28s"></div>
+    </div>
+  </div>
+
+  <nav id="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="goTo('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </svg>
+      Home
+    </button>
+    <button class="nav-item" id="nav-record" onclick="goTo('record')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+        <line x1="12" y1="19" x2="12" y2="23" />
+      </svg>
+      Vocal
+    </button>
+    <button class="nav-item" id="nav-history" onclick="goTo('history')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <rect x="3" y="4" width="18" height="18" rx="2" />
+        <line x1="16" y1="2" x2="16" y2="6" />
+        <line x1="8" y1="2" x2="8" y2="6" />
+        <line x1="3" y1="10" x2="21" y2="10" />
+      </svg>
+      Missions
+    </button>
+    <button class="nav-item" id="nav-profile" onclick="goTo('profile')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
+      Profil
+    </button>
+  </nav>
+</div>
+
+<!-- ╔════════════════════════════════════╗
+   ║           RECORDING               ║
+   ╚════════════════════════════════════╝ -->
+<div class="screen" id="s-record">
+  <div class="rec-header">
+    <button class="back-btn" onclick="goTo('home')">← RETOUR</button>
+    <div class="rec-header-title">RAPPORT MISSION</div>
+  </div>
+
+  <div class="rec-body">
+    <!-- mode toggle -->
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="m-vocal" onclick="setMode('vocal')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+        </svg>
+        VOCAL
+      </button>
+      <button class="mode-btn" id="m-text" onclick="setMode('text')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="17" y1="10" x2="3" y2="10" />
+          <line x1="21" y1="6" x2="3" y2="6" />
+          <line x1="21" y1="14" x2="3" y2="14" />
+          <line x1="17" y1="18" x2="3" y2="18" />
+        </svg>
+        CLAVIER
+      </button>
+    </div>
+
+    <!-- waveform -->
+    <div class="waveform" id="waveform"></div>
+
+    <!-- record stage (vocal mode) -->
+    <div id="vocal-stage">
+      <div class="rec-stage">
+        <div class="rec-outer" id="rec-outer" onclick="toggleRecord()">
+          <div class="rec-ring-1"></div>
+          <div class="rec-ring-2"></div>
+          <button class="rec-btn" id="rec-btn">
+            <svg id="rec-icon-mic" width="36" height="36" viewBox="0 0 24 24" fill="#000" stroke="#000"
+              stroke-width="1">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke-width="1.5" fill="none" />
+              <line x1="12" y1="19" x2="12" y2="23" stroke-width="1.5" />
+              <line x1="8" y1="23" x2="16" y2="23" stroke-width="1.5" />
+            </svg>
+            <svg id="rec-icon-stop" style="display:none" width="36" height="36" viewBox="0 0 24 24" fill="#fff">
+              <rect x="5" y="5" width="14" height="14" rx="2" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="rec-meta">
+          <div class="rec-timer" id="rec-timer">00:00</div>
+          <div class="rec-status" id="rec-status">Appuie pour enregistrer</div>
+          <div class="rec-hint" id="rec-hint">Décris : ville départ → arrivée, véhicule, état, heure</div>
+          <button class="btn-reset-audio" id="btn-reset-audio" onclick="forceResetAudio()">↺ Réinitialiser le
+            micro</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- transcript (after recording) -->
+    <div class="transcript-block" id="transcript-block" style="width:100%">
+      <span class="transcript-label">// Transcription — Corrige si besoin</span>
+      <textarea class="transcript-ta" id="transcript-ta" rows="4"
+        placeholder="Transcription en cours..."></textarea>
+      <button class="analyze-btn" onclick="analyzeText(document.getElementById('transcript-ta').value)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        ANALYSER AVEC L'IA
+      </button>
+    </div>
+
+    <!-- text input mode -->
+    <div class="text-block" id="text-block" style="width:100%">
+      <span class="transcript-label">// Description de la mission</span>
+      <textarea class="text-ta" id="text-ta"
+        placeholder="Ex: J'ai livré une Renault Clio de Paris à Lyon. Arrivée à 14h30. Véhicule en bon état, petite rayure au pare-choc arrière..."></textarea>
+      <button class="analyze-btn" style="margin-top:10px" onclick="analyzeText(document.getElementById('text-ta').value)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        GÉNÉRER LE RAPPORT
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ╔════════════════════════════════════╗
+   ║            REPORT                 ║
+   ╚════════════════════════════════════╝ -->
+<div class="screen" id="s-report">
+  <div class="rec-header">
+    <button class="back-btn" onclick="goTo('home')">← ACCUEIL</button>
+    <div class="rec-header-title">RAPPORT</div>
+  </div>
+  <div class="report-scroll" id="report-content"></div>
+
+  <!-- Photo upload section -->
+  <div class="photo-section" id="photo-section" style="display:none">
+    <span class="photo-label" style="display:flex;align-items:center;gap:7px;"><svg width="14" height="14"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <circle cx="8.5" cy="8.5" r="1.5" />
+        <polyline points="21 15 16 10 5 21" />
+      </svg> PHOTOS JUSTIFICATIVES (optionnel)</span>
+    <div class="photo-grid" id="photo-grid">
+      <div class="photo-slot" onclick="triggerPhoto(0)">
+        <input type="file" id="photo-0" accept="image/*" onchange="_handlePhoto(this, 0)">
+        <span class="photo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg></span>
+        <span class="photo-hint">Ajouter</span>
+      </div>
+      <div class="photo-slot" onclick="triggerPhoto(1)">
+        <input type="file" id="photo-1" accept="image/*" onchange="_handlePhoto(this, 1)">
+        <span class="photo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg></span>
+        <span class="photo-hint">Ajouter</span>
+      </div>
+      <div class="photo-slot" onclick="triggerPhoto(2)">
+        <input type="file" id="photo-2" accept="image/*" onchange="_handlePhoto(this, 2)">
+        <span class="photo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg></span>
+        <span class="photo-hint">Ajouter</span>
+      </div>
+      <div class="photo-slot" onclick="triggerPhoto(3)">
+        <input type="file" id="photo-3" accept="image/*" onchange="_handlePhoto(this, 3)">
+        <span class="photo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg></span>
+        <span class="photo-hint">Ajouter</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rpt-actions">
+    <button class="rpt-btn-ghost" onclick="exportPDF()" style="display:flex;align-items:center;gap:7px;"><svg
+        width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="16" y1="13" x2="8" y2="13" />
+        <line x1="16" y1="17" x2="8" y2="17" />
+        <polyline points="10 9 9 9 8 9" />
+      </svg> PDF</button>
+    <button class="rpt-btn-ghost" onclick="shareReport()" style="display:flex;align-items:center;gap:7px;"><svg
+        width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+      </svg> Partager</button>
+    <button class="rpt-btn-main" onclick="saveReport()">✓ SAUVEGARDER</button>
+  </div>
+</div>
+
+<!-- ╔════════════════════════════════════╗
+   ║           HISTORY                 ║
+   ╚════════════════════════════════════╝ -->
+<div class="screen" id="s-history">
+  <div class="rec-header">
+    <button class="back-btn" onclick="goTo('home')">← ACCUEIL</button>
+    <div class="rec-header-title">MES MISSIONS</div>
+  </div>
+  <div class="hist-scroll">
+    <div class="hist-stats">
+      <div class="hs-card">
+        <div class="hs-val" id="h-nb">0</div>
+        <div class="hs-label">Missions</div>
+      </div>
+      <div class="hs-card">
+        <div class="hs-val" id="h-km">0</div>
+        <div class="hs-label">Km</div>
+      </div>
+      <div class="hs-card">
+        <div class="hs-val" id="h-eco">0€</div>
+        <div class="hs-label">Retours</div>
+      </div>
+    </div>
+    <div class="sec-head">
+      <span class="sec-title">// TRANSMISSION LOG</span>
+      <span class="sec-action" onclick="exportCSV()">CSV ↓</span>
+    </div>
+    <div id="history-list"></div>
+  </div>
+</div>
+
+<!-- ╔════════════════════════════════════╗
+   ║           PROFILE                 ║
+   ╚════════════════════════════════════╝ -->
+<div class="screen" id="s-profile">
+  <div class="rec-header">
+    <button class="back-btn" onclick="goTo('home')">← ACCUEIL</button>
+    <div class="rec-header-title">PROFIL</div>
+  </div>
+  <div class="prof-scroll">
+    <div class="prof-hero">
+      <div class="prof-av-ring">
+        <div class="prof-av-inner" id="prof-av">T</div>
+      </div>
+      <div class="prof-name" id="prof-name">—</div>
+      <div class="prof-city" id="prof-city">⊙ —</div>
+    </div>
+    <div class="settings-list">
+      <div class="settings-item" onclick="openModalEdit()">
+        <div class="si-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--t1)"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg></div>
+        <div>
+          <div class="si-label">Modifier le profil</div>
+          <div class="si-sub">Nom · Ville de base</div>
+        </div>
+        <span class="si-chev">›</span>
+      </div>
+      <div class="settings-item" onclick="exportCSV()">
+        <div class="si-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--t1)"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg></div>
+        <div>
+          <div class="si-label">Exporter mes missions</div>
+          <div class="si-sub">Format CSV</div>
+        </div>
+        <span class="si-chev">›</span>
+      </div>
+      <div class="settings-item" onclick="clearAll()">
+        <div class="si-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--err)"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+            <path d="M9 6V4h6v2" />
+          </svg></div>
+        <div>
+          <div class="si-label" style="color:var(--err)">Effacer l'historique</div>
+          <div class="si-sub">Irréversible</div>
+        </div>
+        <span class="si-chev">›</span>
+      </div>
+    </div>
+    <div style="margin-top:16px;background:var(--s1);border:1px solid var(--br);padding:16px;
+    clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)">
+      <div
+        style="font-family:var(--f-mono);font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">
+        // SYSTÈME</div>
+      <div style="font-family:var(--f-mono);font-size:11px;color:var(--t2);line-height:1.8">
+        ConvoyAI v4.0 · Moteur : IA Générative<br>
+        Données stockées localement sur l'appareil<br>
+        <span style="color:var(--lime)">■</span> Connexion sécurisée
+      </div>
+    </div>
+    <div style="margin-top:12px;background:rgba(212,255,0,.04);border:1px solid rgba(212,255,0,.15);padding:16px;
+    clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)">
+      <div
+        style="font-family:var(--f-mono);font-size:10px;color:var(--lime);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">
+        // INTÉGRATIONS PLATEFORME</div>
+      <div style="font-family:var(--f-mono);font-size:11px;color:var(--t2);line-height:1.8">
+        Hiflow · Driiveme · Onlogist<br>
+        <span style="color:var(--warn)">→ API non publiques · Intégration via export manuel</span>
+      </div>
+      <div style="font-family:var(--f-mono);font-size:10px;color:var(--t3);margin-top:8px;line-height:1.6">
+        Saisir le n° de mission depuis la plateforme<br>
+        pour relier ce rapport automatiquement.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+ MODALS
+  ══════════════════════════════════════ -->
+<!-- Quick Return -->
+<div class="modal-overlay" id="modal-return">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">TROUVER UN RETOUR</div>
+    <div class="modal-sub">RECHERCHE TRANSPORT · RETOUR BASE</div>
+    <div class="onb-field">
+      <label class="onb-label">Tu es à</label>
+      <input class="inp chamfer-sm" type="text" id="ret-from" placeholder="Ex: Bordeaux" />
+    </div>
+    <div class="onb-field" style="margin-bottom:20px">
+      <label class="onb-label">Tu rentres à</label>
+      <input class="inp chamfer-sm" type="text" id="ret-to" placeholder="Ex: Lyon" />
+    </div>
+    <button class="onb-btn" onclick="doQuickReturnModal()">RECHERCHER →</button>
+    <button onclick="closeModal('modal-return')"
+      style="width:100%;margin-top:10px;background:none;border:1px solid var(--br);color:var(--t2);padding:14px;cursor:pointer;font-family:var(--f-mono);font-size:11px">ANNULER</button>
+  </div>
+</div>
+
+<!-- Edit Profile -->
+<div class="modal-overlay" id="modal-edit">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">MODIFIER PROFIL</div>
+    <div class="modal-sub">// PARAMÈTRES AGENT</div>
+    <div class="onb-field">
+      <label class="onb-label">Prénom</label>
+      <input class="inp chamfer-sm" type="text" id="edit-name" placeholder="Ton prénom" />
+    </div>
+    <div class="onb-field" style="margin-bottom:20px">
+      <label class="onb-label">Ville de base</label>
+      <input class="inp chamfer-sm" type="text" id="edit-city" placeholder="Ta ville" />
+    </div>
+    <button class="onb-btn" onclick="saveEdit()">SAUVEGARDER →</button>
+    <button onclick="closeModal('modal-edit')"
+      style="width:100%;margin-top:10px;background:none;border:1px solid var(--br);color:var(--t2);padding:14px;cursor:pointer;font-family:var(--f-mono);font-size:11px">ANNULER</button>
+  </div>
+</div>
+
+<!-- Mission Detail -->
+<div class="modal-overlay" id="modal-mission">
+  <div class="modal-sheet" id="modal-mission-body"></div>
+</div>
+
+<!-- Processing Overlay -->
+<div id="proc-overlay">
+  <div class="proc-logo">CONVOYAI</div>
+  <div class="proc-spinner"></div>
+  <div class="proc-steps">
+    <div class="proc-step" id="ps0">
+      <div class="proc-dot"></div><span class="proc-step-label" id="ps0-lbl">Initialisation...</span>
+    </div>
+    <div class="proc-step" id="ps1">
+      <div class="proc-dot"></div><span class="proc-step-label" id="ps1-lbl">Analyse IA...</span>
+    </div>
+    <div class="proc-step" id="ps2">
+      <div class="proc-dot"></div><span class="proc-step-label" id="ps2-lbl">Recherche retours...</span>
+    </div>
+    <div class="proc-step" id="ps3">
+      <div class="proc-dot"></div><span class="proc-step-label" id="ps3-lbl">Génération rapport...</span>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast">
+  <div class="toast-inner" id="toast-inner"></div>
+</div>
+
+  </div><!-- /app -->
+
+  <script type="module" src="/modules/app.js"></script>
+</body>
+</html>
